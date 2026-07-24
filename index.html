@@ -2,228 +2,139 @@
 <html lang="es">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Directorio de Contactos</title>
 
-    <link rel="stylesheet" href="Style.css">
+    <link rel="stylesheet" href="style.css">
 
-    <!-- Iconos -->
+    <!-- Font Awesome -->
+
     <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
 </head>
 
 <body>
 
-    <!-- Encabezado -->
-    <header>
+<header>
 
-        <!-- Logo -->
-        <img src="img/logo.png" class="logo" alt="Logo">
+    <img src="img/logo.png"
+         class="logo"
+         alt="Logo">
 
-        <h1>Directorio de Contactos</h1>
+    <h1>Directorio de Contactos</h1>
 
-        <p>Seleccione el contacto que desea guardar</p>
+    <p>Seleccione el contacto que desea guardar</p>
 
-        <!-- Buscador -->
-        <div class="search-box">
+    <div class="buscador">
 
-            <i class="fa-solid fa-magnifying-glass"></i>
+        <i class="fa-solid fa-magnifying-glass"></i>
 
-            <input
-                type="text"
-                id="buscar"
-                placeholder="Buscar contacto..."
-                onkeyup="buscarContacto()">
+        <input
+            type="text"
+            id="buscar"
+            placeholder="Buscar contacto...">
 
-        </div>
+    </div>
 
-    </header>
+</header>
 
+<main id="listaContactos">
 
+    <div class="card">
 
-    <!-- Contenedor de tarjetas -->
-    <main id="contenedorContactos">
+    <img src="img/persona.png"
+         class="foto"
+         alt="Foto">
 
+    <div class="info">
 
+        <h2>Nombre Completo</h2>
 
+        <span class="puesto">
+            Puesto
+        </span>
 
-        <!-- CONTACTO 1 -->
+        <p class="telefono">
+            <i class="fa-solid fa-phone"></i>
 
-        <div class="card">
+            3312345678
+        </p>
 
-          <!--  <img src="img/persona.png" class="foto"> -->
+        <p class="correo">
 
-            <div class="info">
+            <i class="fa-solid fa-envelope"></i>
 
-                <h2>Jesus Rodriguez</h2>
+            correo@empresa.com
 
-                <p class="puesto">
-                    Systems 
-                </p>
+        </p>
 
-                <p>
-                    <i class="fa-solid fa-phone"></i>
-                    +52 3314118147
-                </p>
+    </div>
 
-                <p>
-                    <i class="fa-solid fa-envelope"></i>
-                    rodriguezjs@correo.com
-                </p>
+    <div class="acciones">
 
-            </div>
+        <a
+            class="btn llamar"
+            href="tel:+523312345678">
 
-            <div class="botones">
+            <i class="fa-solid fa-phone"></i>
 
-                <a href="tel:">
-                    <button class="llamar">
-
-                        <i class="fa-solid fa-phone"></i>
-
-                        Llamar
-
-                    </button>
-                </a>
-
-                <a href="mailto:">
-
-                    <button class="correo">
-
-                        <i class="fa-solid fa-envelope"></i>
-
-                        Correo
-
-                    </button>
-
-                </a>
-
-                <a href="contactos/contacto1.vcf">
-
-                    <button class="guardar">
-
-                        <i class="fa-solid fa-address-card"></i>
-
-                        Guardar contacto
-
-                    </button>
-
-                </a>
-
-            </div>
-
-        </div>
-
-
-
-
-
-        <!-- CONTACTO 2 -->
-
-        <div class="card">
-
-          <!--   <img src="img/persona.png" class="foto"> -->
-
-            <div class="info">
-
-                <h2>Natalie Guerrero</h2>
-
-                <p class="puesto">
-                    Diplomatic Technology 
-                </p>
-
-                <p>
-                    <i class="fa-solid fa-phone"></i>
-                    +52 33 99999999
-                </p>
-
-                <p>
-                    <i class="fa-solid fa-envelope"></i>
-                    guerreron@test.com
-                </p>
-
-            </div>
-
-            <div class="botones">
-
-                <a href="tel:">
-
-                    <button class="llamar">
-
-                        <i class="fa-solid fa-phone"></i>
-
-                        Llamar
-
-                    </button>
-
-                </a>
-
-                <a href="mailto:">
-
-                    <button class="correo">
-
-                        <i class="fa-solid fa-envelope"></i>
-
-                        Correo
-
-                    </button>
-
-                </a>
-
-                <a href="contactos/contacto2.vcf">
-
-                    <button class="guardar">
-
-                        <i class="fa-solid fa-address-card"></i>
-
-                        Guardar contacto
-
-                    </button>
-
-                </a>
-
-            </div>
-
-        </div>
-
-
-
-       
-
-
-
-    </main>
-
-
-
-    <section class="descarga">
-
-        <a href="contactos/todos.vcf">
-
-            <button class="todos">
-
-                <i class="fa-solid fa-download"></i>
-
-                Descargar todos los contactos
-
-            </button>
+            Llamar
 
         </a>
 
-    </section>
+        <a
+            class="btn correo"
+            href="mailto:correo@empresa.com">
 
+            <i class="fa-solid fa-envelope"></i>
 
+            Correo
 
-    <footer>
+        </a>
 
-        Directorio de Contactos
+        <a
+            class="btn guardar"
+            href="contactos/Jesus_rodriguez.vcf">
 
-    </footer>
+            <i class="fa-solid fa-address-card"></i>
 
+            Guardar
 
+        </a>
 
-    <script src="script.js"></script>
+    </div>
+
+</div>
+
+</main>
+
+<section class="descargar">
+
+<a
+class="btnTodos"
+href="contactos/todos.vcf">
+
+<i class="fa-solid fa-download"></i>
+
+Descargar todos los contactos
+
+</a>
+
+</section>
+
+<footer>
+
+Directorio de Contactos
+
+</footer>
+
+<script src="script.js"></script>
 
 </body>
 

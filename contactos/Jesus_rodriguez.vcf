@@ -1,0 +1,9 @@
+﻿BEGIN:VCARD
+VERSION:3.0
+N:Rodríguez;Jesús;;;
+FN:Jesús Rodríguez
+ORG:Nombre de la organización
+TITLE:Puesto
+TEL;TYPE=CELL:+523312345678
+EMAIL;TYPE=INTERNET:correo@empresa.com
+END:VCARD

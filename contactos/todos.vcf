@@ -1,0 +1,19 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Rodríguez;Jesús;;;
+FN:Jesús Rodríguez
+ORG:Nombre de la organización
+TITLE:Puesto
+TEL;TYPE=CELL:+523312345678
+EMAIL;TYPE=INTERNET:correo@empresa.com
+END:VCARD
+
+BEGIN:VCARD
+VERSION:3.0
+N:Pérez;María;;;
+FN:María Pérez
+ORG:Nombre de la organización
+TITLE:Puesto
+TEL;TYPE=CELL:+523322223333
+EMAIL;TYPE=INTERNET:maria@empresa.com
+END:VCARD

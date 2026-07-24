@@ -1,25 +1,35 @@
-/*=============================
- BUSCADOR
-==============================*/
+//==================================
+// BUSCADOR DE CONTACTOS
+//==================================
 
-function buscarContacto() {
+const buscador = document.getElementById("buscar");
 
-    let filtro = document
-        .getElementById("buscar")
-        .value
-        .toUpperCase();
+buscador.addEventListener("keyup", function () {
+
+    let texto = buscador.value.toLowerCase();
 
     let tarjetas = document.querySelectorAll(".card");
 
-    tarjetas.forEach(card => {
+    tarjetas.forEach(function(card){
 
-        let texto = card.innerText.toUpperCase();
+        let nombre = card.querySelector("h2").textContent.toLowerCase();
 
-        if (texto.indexOf(filtro) > -1) {
+        let puesto = card.querySelector(".puesto").textContent.toLowerCase();
 
-            card.style.display = "";
+        let telefono = card.querySelector(".telefono").textContent.toLowerCase();
 
-        } else {
+        let correo = card.querySelector(".correo").textContent.toLowerCase();
+
+        if(
+            nombre.includes(texto) ||
+            puesto.includes(texto) ||
+            telefono.includes(texto) ||
+            correo.includes(texto)
+        ){
+
+            card.style.display = "flex";
+
+        }else{
 
             card.style.display = "none";
 
@@ -27,97 +37,4 @@ function buscarContacto() {
 
     });
 
-}
-
-
-
-/*=============================
- GENERAR VCF
-==============================*/
-
-function guardarContacto(nombre, puesto, telefono, correo) {
-
-    let vcf =
-
-`BEGIN:VCARD
-VERSION:3.0
-FN:${nombre}
-ORG:${puesto}
-TEL;TYPE=CELL:${telefono}
-EMAIL:${correo}
-END:VCARD`;
-
-    let archivo = new Blob([vcf], {
-        type: "text/vcard"
-    });
-
-    let enlace = document.createElement("a");
-
-    enlace.href = URL.createObjectURL(archivo);
-
-    enlace.download = nombre + ".vcf";
-
-    document.body.appendChild(enlace);
-
-    enlace.click();
-
-    document.body.removeChild(enlace);
-
-}
-
-
-
-/*=============================
- DESCARGAR TODOS
-==============================*/
-
-function descargarTodos() {
-
-    let tarjetas = document.querySelectorAll(".card");
-
-    let contenido = "";
-
-    tarjetas.forEach(card => {
-
-        let nombre =
-            card.querySelector("h2").innerText;
-
-        let puesto =
-            card.querySelector(".puesto").innerText;
-
-        let telefono =
-            card.querySelector(".telefono").innerText;
-
-        let correo =
-            card.querySelector(".correo").innerText;
-
-        contenido +=
-
-`BEGIN:VCARD
-VERSION:3.0
-FN:${nombre}
-ORG:${puesto}
-TEL;TYPE=CELL:${telefono}
-EMAIL:${correo}
-END:VCARD
-`;
-
-    });
-
-    let archivo = new Blob([contenido], {
-        type: "text/vcard"
-    });
-
-    let enlace = document.createElement("a");
-
-    enlace.href = URL.createObjectURL(archivo);
-
-    enlace.download = "Directorio.vcf";
-
-    document.body.appendChild(enlace);
-
-    enlace.click();
-
-    document.body.removeChild(enlace);
-
-}
+});
